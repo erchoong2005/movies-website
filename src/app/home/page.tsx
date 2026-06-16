@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useMemo } from "react";
 import { getAllMovies, searchMovies } from "@/lib/movies";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -123,7 +124,30 @@ export default function Home() {
         </div>
       )}
 
-      <footer className="text-center mt-16 mb-8">
+      {/* Passport Entry Button */}
+      <div className="flex justify-center mb-8">
+        <Link
+          href="/passport"
+          className="group relative inline-flex items-center gap-3 px-6 py-3 rounded-xl
+            border border-[rgba(180,60,60,0.3)]
+            bg-[rgba(180,60,60,0.08)]
+            text-[#d4726a] text-sm tracking-[0.15em]
+            transition-all duration-500
+            hover:border-[rgba(180,60,60,0.6)]
+            hover:bg-[rgba(180,60,60,0.15)]
+            hover:shadow-[0_0_25px_rgba(180,60,60,0.15)]
+            overflow-hidden"
+        >
+          <span className="text-lg">📖</span>
+          <span className="font-medium">观影护照</span>
+          <span className="text-[#d4726a]/60 text-xs">Movie Passport</span>
+          <span className="absolute inset-0 overflow-hidden pointer-events-none">
+            <span className="absolute top-0 left-[-100%] w-[60%] h-full bg-gradient-to-r from-transparent via-[rgba(180,60,60,0.15)] to-transparent transition-none group-hover:left-[200%] group-hover:duration-[0.8s]" />
+          </span>
+        </Link>
+      </div>
+
+      <footer className="text-center mt-4 mb-8">
         <div className="gold-divider mx-auto max-w-xs mb-6" />
         <p className="text-[var(--color-gold-dim)] text-xs tracking-[0.2em]">
           CLASSIC CINEMA · PROJECTION ROOM

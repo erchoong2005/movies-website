@@ -4,6 +4,7 @@ import { getMovieByIndex, getAllMovies } from "@/lib/movies";
 import { getPoster } from "@/lib/posters";
 import DetailFavButton from "@/components/DetailFavButton";
 import DetailPoster from "@/components/DetailPoster";
+import PassportButton from "@/components/PassportButton";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -54,7 +55,10 @@ export default async function MovieDetailPage({ params }: PageProps) {
           </svg>
           返回放映厅
         </Link>
-        <DetailFavButton index={index} />
+        <div className="flex items-center gap-3">
+          <PassportButton index={index} />
+          <DetailFavButton index={index} />
+        </div>
       </div>
 
       <div className="relative rounded-xl border border-[rgba(201,168,76,0.15)] bg-gradient-to-br from-[var(--color-dark-card)] to-[var(--color-dark-surface)] overflow-hidden">
